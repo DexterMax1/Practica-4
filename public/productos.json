@@ -1,0 +1,10 @@
+[
+  { "id": 1, "nombre": "Laptop Gamer Pro X", "descripcion": "Intel Core i7, 16GB RAM, SSD 512GB.", "precio": 1200, "imagen": "img/Laptop Gamer Pro X.png" },
+  { "id": 2, "nombre": "iPhone 15 Pro", "descripcion": "Smartphone Apple con cámara avanzada.", "precio": 999, "imagen": "img/Screenshot -06-17 140907.png" },
+  { "id": 3, "nombre": "Samsung Galaxy S25", "descripcion": "Pantalla AMOLED y procesamiento TOP.", "precio": 899, "imagen": "img/jjjjjj.png" },
+  { "id": 4, "nombre": "Monitor LG UltraWide", "descripcion": "Monitor profesional de 27 pulgadas.", "precio": 350, "imagen": "img/hhhhh.png" },
+  { "id": 5, "nombre": "Teclado Mecánico RGB", "descripcion": "Switches mecánicos ideales para juego.", "precio": 89, "imagen": "img/teclado.png" },
+  { "id": 6, "nombre": "Mouse Gamer Logitech", "descripcion": "Sensor óptico de alta precisión.", "precio": 59, "imagen": "img/mouse.png" },
+  { "id": 7, "nombre": "Auriculares HyperX", "descripcion": "Sonido envolvente 7.1 confortable.", "precio": 120, "imagen": "img/rrrrr.png" },
+  { "id": 8, "nombre": "Steam Deck OLED", "descripcion": "Consola portátil para videojuegos modernos.", "precio": 650, "imagen": "img/shot.png" }
+]

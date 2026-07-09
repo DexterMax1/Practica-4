@@ -1,0 +1,135 @@
+<div class="container mt-5" style="min-height: 70vh;">
+  
+  <!-- VISTA 1: FORMULARIO DE ACCESO TÍPICO (LOGIN) -->
+  @if (!isAdminAutenticado()) {
+    <div class="row justify-content-center pt-5">
+      <div class="col-12 col-md-5 col-lg-4">
+        <div class="card shadow border-0 p-4">
+          <div class="text-center mb-4">
+            <span class="fs-1">🔒</span>
+            <h3 class="fw-bold text-dark mt-2">Panel Administrativo</h3>
+            <p class="text-muted small">Ingresa tus credenciales de seguridad</p>
+          </div>
+          
+          <div class="mb-3">
+            <label class="small fw-bold text-muted">Nombre de Usuario</label>
+            <input type="text" [(ngModel)]="usuarioInput" class="form-control" placeholder="Ej. admin">
+          </div>
+          
+          <div class="mb-3">
+            <label class="small fw-bold text-muted">Contraseña</label>
+            <input type="password" [(ngModel)]="contrasenaInput" class="form-control" placeholder="••••••••">
+          </div>
+          
+          <button (click)="login()" class="btn btn-dark w-100 fw-bold py-2 mt-2">Iniciar Sesión 🔑</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- VISTA 2: PANEL DE CONTROL EN REAL COMPLETO (CRUD) -->
+  @else {
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+      <div>
+        <h2 class="fw-bold text-dark m-0">⚙️ Control de Inventario</h2>
+        <p class="text-muted m-0 small">Agrega, edita o elimina mercancía en tiempo real</p>
+      </div>
+      <button (click)="cerrarSesion()" class="btn btn-sm btn-outline-danger fw-bold px-3">Cerrar Sesión 👋</button>
+    </div>
+
+    <div class="row g-4">
+      <!-- Formulario Lateral de Operaciones -->
+      <div class="col-12 col-lg-4">
+        <div class="card shadow-sm border-0 p-4 bg-light">
+          <h4 class="fw-bold mb-3 text-dark">
+            {{ idProductoEnEdicion() ? '✏️ Editar Producto' : '➕ Nuevo Producto' }}
+          </h4>
+          
+          <div class="mb-2">
+            <label class="small fw-bold text-muted">Nombre Comercial</label>
+            <input type="text" [(ngModel)]="nombreForm" class="form-control form-control-sm" placeholder="Ej. PlayStation 6">
+          </div>
+
+          <div class="mb-2">
+            <label class="small fw-bold text-muted">Descripción Técnica</label>
+            <textarea [(ngModel)]="descripcionForm" class="form-control form-control-sm" rows="3" placeholder="Detalles clave..."></textarea>
+          </div>
+
+          <div class="mb-2">
+            <label class="small fw-bold text-muted">Precio de Venta ($)</label>
+            <input type="number" [(ngModel)]="precioForm" class="form-control form-control-sm">
+          </div>
+
+          <div class="mb-3">
+  <label class="small fw-bold text-muted">Foto del Producto (Subir desde mi PC) 📁</label>
+  <!-- Este input abre tus carpetas locales al hacer clic y solo acepta imágenes -->
+  <input type="file" 
+         class="form-control form-control-sm" 
+         accept="image/*"
+         (change)="capturarArchivoImagen($event)">
+  
+  <!-- Mini vista previa en miniatura para saber qué foto seleccionaste -->
+  @if (imagenForm) {
+    <div class="mt-2 text-center bg-white p-2 rounded border">
+      <p class="small text-muted mb-1 m-0" style="font-size: 11px;">Vista previa:</p>
+      <img [src]="imagenForm" class="img-fluid rounded" style="max-height: 80px; object-fit: contain;">
+    </div>
+  }
+</div>
+          <div class="d-flex gap-2">
+            <button (click)="guardarProducto()" class="btn btn-success flex-grow-1 fw-bold btn-sm py-2">
+              {{ idProductoEnEdicion() ? 'Guardar Cambios' : 'Publicar Producto' }}
+            </button>
+            @if (idProductoEnEdicion() !== null) {
+              <button (click)="resetearFormulario()" class="btn btn-secondary fw-bold btn-sm px-3">Cancelar</button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla del Almacén con Acciones Reales -->
+      <div class="col-12 col-lg-8">
+        <div class="card shadow-sm border-0 p-4 overflow-hidden">
+          <h5 class="fw-bold mb-3">Artículos en Vitrina ({{ carritoService.listaProductosGlobal().length }})</h5>
+          
+          <div class="table-responsive">
+            <table class="table table-hover align-middle m-0">
+              <thead class="table-dark small">
+                <tr>
+                  <th style="width: 80px;">Miniatura</th>
+                  <th>Detalles del Producto</th>
+                  <th>Precio</th>
+                  <th class="text-end" style="width: 120px;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="small">
+                @for (p of carritoService.listaProductosGlobal(); track p.id) {
+                  <tr>
+                    <td>
+                      <div class="bg-light rounded p-1 d-flex align-items-center justify-content-center" style="height: 45px; width: 45px;">
+                        <img [src]="p.imagen" class="img-fluid h-100" style="object-fit: contain;">
+                      </div>
+                    </td>
+                    <td>
+                      <div class="fw-bold text-dark">{{ p.nombre }}</div>
+                      <div class="text-muted text-truncate" style="max-width: 280px;">{{ p.descripcion }}</div>
+                    </td>
+                    <!-- Solución al Error TypeScript: Se eliminó p.price para usar el tipo correcto -->
+                    <td class="fw-bold text-dark">${{ p.precio }}</td>
+                    <td class="text-end">
+                      <div class="btn-group btn-group-sm">
+                        <button (click)="prepararEdicion(p)" class="btn btn-outline-primary" title="Editar datos">✏️</button>
+                        <button (click)="eliminarProducto(p.id)" class="btn btn-outline-danger" title="Dar de baja">🗑️</button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  }
+</div>

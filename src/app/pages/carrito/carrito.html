@@ -1,0 +1,102 @@
+<div class="container mt-5">
+  <h2 class="fw-bold text-dark mb-4">Tu Carrito de Compras</h2>
+
+  <div class="row g-4">
+    <!-- Columna Izquierda: Lista de Productos -->
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm border-0 p-4">
+        
+        @if (items().length === 0) {
+          <div class="text-center py-5">
+            <h5 class="text-muted">Tu carrito está vacío.</h5>
+            <a routerLink="/productos" class="btn btn-info btn-sm mt-3 fw-bold">Ir a buscar productos</a>
+          </div>
+        } @else {
+          @for (item of items(); track item.id) {
+            <div class="row align-items-center mb-4 pb-4 border-bottom">
+              <div class="col-3 col-md-2 bg-light d-flex align-items-center justify-content-center rounded py-3" style="height: 80px;">
+                <img [src]="item.imagen" [alt]="item.nombre" class="img-fluid h-100" style="object-fit: contain;">
+              </div>
+              <div class="col-9 col-md-4">
+                <h5 class="fw-bold fs-6 mb-1">{{ item.nombre }}</h5>
+                <p class="text-muted small mb-0">${{ item.precio }} c/u</p>
+              </div>
+              <div class="col-6 col-md-3 mt-3 mt-md-0">
+                <div class="input-group input-group-sm" style="max-width: 100px;">
+                  <button (click)="restar(item.id)" class="btn btn-outline-secondary" type="button">-</button>
+                  <input type="text" class="form-control text-center" [value]="item.cantidad" readonly>
+                  <button (click)="sumar(item.id)" class="btn btn-outline-secondary" type="button">+</button>
+                </div>
+              </div>
+              <div class="col-6 col-md-3 text-end mt-3 mt-md-0 d-flex align-items-center justify-content-end gap-3">
+                <!-- Solución al Error TypeScript: Se agregó (item.cantidad || 1) por seguridad contra undefined -->
+                <span class="fw-bold fs-5">${{ item.precio * (item.cantidad || 1) }}</span>
+                <button (click)="eliminar(item.id)" class="btn btn-sm btn-outline-danger" title="Eliminar producto">❌</button>
+              </div>
+            </div>
+          }
+        }
+
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Resumen de Compra y Formulario de Facturación -->
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm border-0 p-4 bg-light">
+        <h4 class="fw-bold mb-3">Resumen de Compra</h4>
+        
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Subtotal</span>
+          <span class="fw-medium">${{ carritoService.obtenerSubtotal() }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Envío</span>
+          <span class="text-success fw-medium">Gratis</span>
+        </div>
+        
+        <hr class="my-2">
+        
+        <div class="d-flex justify-content-between mb-3">
+          <span class="fw-bold fs-5">Total</span>
+          <span class="fw-bold fs-5 text-info">${{ carritoService.obtenerSubtotal() }}</span>
+        </div>
+
+        <hr class="my-3">
+
+        <!-- FORMULARIO DE RECOPILACIÓN DE DATOS REQUERIDO -->
+        <!-- FORMULARIO DE RECOPILACIÓN DE DATOS REQUERIDO -->
+<h5 class="fw-bold text-dark mb-3">Datos de Envío y Recibo</h5>
+
+<div>
+  <div class="mb-2">
+    <label class="small fw-bold text-muted">Nombre del Tarjetahabiente / Cliente</label>
+    <!-- Enlazado directamente a nombreCliente -->
+    <input type="text" [(ngModel)]="nombreCliente" class="form-control form-control-sm" placeholder="Ej. Juan Pérez">
+  </div>
+  <div class="mb-2">
+    <label class="small fw-bold text-muted">Correo Electrónico (Para envío de factura)</label>
+    <!-- Enlazado directamente a correoCliente -->
+    <input type="email" [(ngModel)]="correoCliente" class="form-control form-control-sm" placeholder="juan@ejemplo.com">
+  </div>
+  <div class="mb-3">
+    <label class="small fw-bold text-muted">Dirección de Entrega Completa</label>
+    <!-- Enlazado directamente a direccionCliente -->
+    <input type="text" [(ngModel)]="direccionCliente" class="form-control form-control-sm" placeholder="Av. Principal #123">
+  </div>
+  
+  <!-- El botón llama a procesarCompra() directamente sin pasarle parámetros -->
+  <button type="button" (click)="procesarCompra()" class="btn btn-dark w-100 fw-bold py-2 shadow-sm mb-2" [disabled]="items().length === 0">
+    Finalizar Compra y Enviar Factura 🚀
+  </button>
+</div>
+        
+        <a routerLink="/productos" class="btn btn-outline-secondary w-100 fw-bold py-2 small mb-2">
+          Continuar Comprando
+        </a>
+        <button (click)="limpiarTodo()" class="btn btn-danger w-100 fw-bold py-2 small shadow-sm" [disabled]="items().length === 0">
+          Vaciar Carrito 🗑️
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
